@@ -22,7 +22,7 @@ html {
 }
 
 body {
-  max-width: 598px; /* 550px of content plus 24px padding on each side. */
+  max-width: 748px; /* 700px of content plus 24px padding on each side. */
   margin: 0 auto;
   padding: 64px 24px;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
