@@ -1,0 +1,147 @@
+.input-hint,
+.metric-descriptor {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+#formulasContent {
+  margin-top: 16px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.form-group {
+  display: grid;
+  grid-template-columns: 1fr minmax(112px, 30%);
+  gap: 16px;
+  align-items: center;
+}
+
+.form-group input[type="number"] {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  margin: 0;
+  appearance: textfield;
+}
+
+.form-group input::-webkit-inner-spin-button { appearance: none; }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 22px;
+  margin-top: 16px;
+}
+
+
+
+.form-group label,
+.slider-label,
+.metric-name,
+.formula-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 24px;
+}
+
+.btn-primary {
+  border-radius: 4px;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 10px 24px;
+}
+
+.btn-primary:hover {
+  background: var(--ink-hover);
+  text-decoration: none;
+}
+
+.btn-secondary,
+.scenario-copy,
+.formula-text {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.error:not(:empty) {
+  margin-top: 16px;
+  color: #942f23;
+}
+
+.status-card:not(.show),
+.metrics-section:not(.show),
+.scenario-section:not(.show),
+.details-section:not(.show) {
+  display: none;
+}
+
+.status-card,
+.details-section {
+  margin-top: 40px;
+}
+
+.status-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.status-summary,
+.scenario-copy {
+  margin-top: 4px;
+}
+
+.metric-card {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.metric-value {
+  font-size: clamp(1rem, 5vw, 1.125rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.metric-card:is(.danger, .warning) .metric-descriptor {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.slider-group,
+.formula-item + .formula-item {
+  margin-top: 16px;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+}
+
+input[type="range"] {
+  margin: 0;
+  height: 32px;
+  cursor: pointer;
+}
+
+.show-formulas-btn {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+
+.form-group label {font-size: 16px; font-weight: 400;}
+@media (max-width: 480px) {
+  .form-group label {font-size: 14px;}
+}

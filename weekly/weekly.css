@@ -1,0 +1,11 @@
+.weekly-digest-content, #issues {
+  margin-top: 40px;
+}
+
+.weekly-home .writing-year {
+  margin-top: 4px;
+}
+
+.home-posts a {
+  text-wrap: pretty;
+}

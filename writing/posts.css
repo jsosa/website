@@ -1,0 +1,81 @@
+time,
+figcaption {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+time {
+  display: block;
+  margin: 4px 0 40px;
+}
+
+pre,
+figure {
+  margin: 24px 0;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 16px;
+  background: var(--wash);
+  line-height: 1;
+}
+
+.simple-flow,
+.simple-stack {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.simple-flow {
+  grid-template-columns: 1fr auto 1.5fr auto 1fr auto 1fr;
+}
+
+.simple-flow span:nth-child(even) {
+  color: var(--muted);
+}
+
+.simple-stack {
+  gap: 2px;
+}
+
+.simple-stack span {
+  background: var(--wash);
+  padding: 6px;
+}
+
+figcaption {
+  margin-top: 12px;
+}
+
+.ref {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+ol.ref {
+  padding-left: 2em;
+}
+
+.ref li + li {
+  margin-top: 8px;
+}
+
+@media (max-width: 520px) {
+  .simple-flow {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 4px;
+  }
+
+  .simple-flow span:nth-child(even) {
+    transform: rotate(90deg);
+  }
+}

@@ -6,14 +6,21 @@
     <meta name="description" content="A practical essay on building a private markdown wiki, maintaining it with an agent, and exporting a clean public version to jsosa.xyz.">
     <meta name="author" content="Jeison Sosa">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap">
+    <link rel="stylesheet" href="../base.css">
+    <link rel="stylesheet" href="posts.css">
   </head>
   <body>
-    <a href="/" class="back-link">← Home</a>
+    <header>
+      <a href="/">Jeison Sosa</a>
+      <a href="/#writing">← Writing</a>
+    </header>
 
     <article>
       <h1>Building a public wiki</h1>
-      <p class="meta">29 May 2026</p>
+      <time datetime="2026-05-29">May 29, 2026</time>
 
       <p>Simple systems matter. Not simple as in underbuilt, or simple because the problem was easy, but simple in the sense that the pieces are visible and the system can be understood after time away. The best kind of simplicity is not a lack of ambition; it is a refusal to add machinery before the shape of the problem demands it.</p>
 
@@ -148,13 +155,8 @@ aliases: [moats, startup moats]
 
       <p>The minimum useful public export is more workflow than platform: filter public pages, strip private sections, render HTML, build one search file, write a report, and serve the result as static files. Add richer search when the JSON file stops being good enough, add a better markdown parser when the narrow converter blocks useful writing, and add a database only when files become the bottleneck.</p>
 
-      <p>The base feels useful because it is easy to understand after time away. The private wiki can absorb raw material, Hermes can help turn it into durable pages, the exporter can publish the safe layer, and the public site can be searched and browsed without a backend. The simple version can keep carrying more weight as long as each change makes the workflow clearer rather than merely larger. You can visit the public wiki at <a href="https://jsosa.xyz/wiki">jsosa.xyz/wiki</a>.</p>
+      <p>The base feels useful because it is easy to understand after time away. The private wiki can absorb raw material, Hermes can help turn it into durable pages, the exporter can publish the safe layer, and the public site can be searched and browsed without a backend. The simple version can keep carrying more weight as long as each change makes the workflow clearer rather than merely larger.</p>
 
     </article>
-
-    <footer>
-      <span>© 2026 Jeison Sosa</span>
-      <a href="/">jsosa.xyz</a>
-    </footer>
   </body>
 </html>

@@ -2,34 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <title>Jay Sosa Wiki</title>
+    <title>Wiki · Jeison Sosa</title>
     <meta name="description" content="A public map of concepts, companies, people, markets, and operating ideas Jeison Sosa is learning from.">
     <meta name="author" content="Jeison Sosa">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="canonical" href="https://jsosa.xyz/wiki/">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap">
+    <link rel="stylesheet" href="../base.css">
+    <link rel="stylesheet" href="wiki.css">
   </head>
   <body class="wiki-home">
     <header>
-      <h1>Wiki</h1>
-      <p class="subtitle">Concepts · entities · operating ideas</p>
-      <hr class="header-rule">
+      <a href="/">Jeison Sosa</a>
+      <a href="/#projects">← Projects</a>
     </header>
-
-    <section>
-      <h2>About</h2>
-      <p>A public map of concepts, companies, people, markets, and operating ideas I am learning from. It is generated from my private markdown knowledge base, with personal notes and raw sources removed.</p>
-      <p class="wiki-counts"><a href="concepts/index.html">43 concepts</a> · <a href="entities/index.html">35 entities</a></p>
-    </section>
-
+    <div class="page-heading">
+      <h1>Wiki</h1>
+      <p class="subtitle">Ideas, people, and companies I'm learning about.</p>
+    </div>
     <section class="wiki-search-section">
-      <h2>Search</h2>
       <div class="wiki-search" role="search">
-        <label class="wiki-search-label" for="wikiSearch">Search concepts and entities</label>
-        <input id="wikiSearch" class="wiki-search-input" type="search" autocomplete="off" placeholder="Try founder mode, Stripe, moats...">
-        <p id="wikiSearchStatus" class="wiki-search-status">Type at least two characters to search the public wiki.</p>
+        <input id="wikiSearch" aria-label="Search concepts and entities" type="search" autocomplete="off" placeholder="Search concepts and entities">
+        <p id="wikiSearchStatus" class="wiki-search-status" role="status"></p>
         <div id="wikiSearchResults" class="wiki-search-results" aria-live="polite"></div>
+        <button id="moreResults" aria-controls="wikiSearchResults" hidden>Show more results</button>
       </div>
+      <p class="wiki-counts"><a href="concepts/">43 concepts</a> · <a href="entities/">35 entities</a></p>
     </section>
 
     <section>
@@ -128,13 +128,6 @@
       </div>
     </section>
 
-    <section class="wiki-directory">
-      <h2>Directory</h2>
-      <p><a class="view-all" href="concepts/index.html">Browse concepts</a></p>
-      <p><a class="view-all" href="entities/index.html">Browse entities</a></p>
-    </section>
-
-
     <script>
       (() => {
         const input = document.getElementById('wikiSearch');
@@ -142,7 +135,9 @@
         const status = document.getElementById('wikiSearchStatus');
         if (!input || !results || !status) return;
 
+        const more = document.getElementById('moreResults');
         let index = [];
+        let limit = 12;
         let ready = false;
 
         const escapeHtml = (value) => value.replace(/[&<>"']/g, (char) => ({
@@ -190,8 +185,9 @@
         const render = () => {
           const query = input.value.trim();
           results.innerHTML = '';
+          more.hidden = true;
           if (query.length < 2) {
-            status.textContent = ready ? 'Type at least two characters to search the public wiki.' : 'Loading search index…';
+            status.textContent = ready ? (query ? 'Enter at least two characters.' : '') : 'Loading search index…';
             return;
           }
           if (!ready) {
@@ -204,14 +200,14 @@
           const matches = index
             .map((page) => ({ page, score: scorePage(page, queryTokens, phrase) }))
             .filter((item) => item.score > 0)
-            .sort((a, b) => b.score - a.score || a.page.title.localeCompare(b.page.title))
-            .slice(0, 12);
+            .sort((a, b) => b.score - a.score || a.page.title.localeCompare(b.page.title));
 
           status.textContent = matches.length
             ? `${matches.length} result${matches.length === 1 ? '' : 's'} for “${query}”`
             : `No results for “${query}”`;
 
-          results.innerHTML = matches.map(({ page }) => `
+          more.hidden = matches.length <= limit;
+          results.innerHTML = matches.slice(0, limit).map(({ page }) => `
             <a class="wiki-search-result" href="${escapeHtml(page.url)}">
               <span class="wiki-search-result-meta">${escapeHtml(page.type)}</span>
               <span class="wiki-search-result-title">${escapeHtml(page.title)}</span>
@@ -231,17 +227,21 @@
             render();
           })
           .catch(() => {
-            status.textContent = 'Search is unavailable right now.';
+            input.disabled = true;
+            status.textContent = 'Search is unavailable. Browse concepts and entities below.';
           });
 
-        input.addEventListener('input', render);
+        input.addEventListener('input', () => {
+          limit = 12;
+          render();
+        });
+        more.addEventListener('click', () => {
+          const firstNew = limit;
+          limit += 12;
+          render();
+          results.children[firstNew]?.focus();
+        });
       })();
     </script>
-
-
-    <footer>
-      <span>© 2026 Jeison Sosa</span>
-      <a href="/">jsosa.xyz</a>
-    </footer>
   </body>
 </html>

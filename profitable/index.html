@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profitable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="profitable.css">
+</head>
+<body class="profitable">
+  <header>
+    <a href="/">Jeison Sosa</a>
+    <a href="/#projects">← Projects</a>
+  </header>
+  <div class="container">
+    <div class="page-heading">
+      <h1>Profitable</h1>
+      <p class="subtitle">Model profitability, margins, and unit economics.</p>
+    </div>
+
+    <!-- Input Form -->
+    <div class="form-card">
+      <h2 class="form-title">Business metrics</h2>
+       <div class="form-grid">
+          <div class="form-group">
+            <label for="totalUsers">Total users</label>
+            <input type="number" id="totalUsers" value="150000" min="0" step="100">
+          </div>
+
+         <div class="form-group">
+           <label for="arpu">Annual revenue per user (£)</label>
+           <input type="number" id="arpu" value="3500" min="0" step="10">
+         </div>
+
+          <div class="form-group">
+          <label for="cogsPercent">Cost of goods sold (% of revenue)</label>
+          <input type="number" id="cogsPercent" value="38" min="0" max="100" step="1">
+        </div>
+
+         <div class="form-group">
+           <label for="cac">Customer acquisition (% of revenue)</label>
+           <input type="number" id="cac" value="15" min="0" max="100" step="0.1">
+         </div>
+
+        <div class="form-group">
+          <label for="annualChurn">Annual churn (%)</label>
+          <input type="number" id="annualChurn" value="25" min="0" max="100" step="0.1">
+        </div>
+
+        <div class="form-group">
+          <label for="opexRatio">Operating expenses (% of revenue)</label>
+          <input type="number" id="opexRatio" value="40" min="0" max="100" step="1">
+        </div>
+
+        <div class="form-group">
+          <label for="growthRate">Annual growth (%)</label>
+          <input type="number" id="growthRate" value="10" min="0" max="500" step="1">
+        </div>
+      </div>
+
+      <div id="formError" role="alert" class="error"></div>
+
+      <div class="button-group">
+        <button class="btn-primary">Analyse</button>
+        <button class="btn-secondary">Reset to defaults</button>
+      </div>
+    </div>
+
+    <!-- Status Card -->
+    <div id="statusCard" aria-live="polite" class="status-card">
+      <div class="status-content">
+        <div class="status-title" id="statusTitle"></div>
+        <div class="status-summary" id="statusSummary"></div>
+      </div>
+    </div>
+
+    <!-- Scenario Mode -->
+    <div id="scenarioSection" class="scenario-section">
+      <h2 class="scenario-title">Tweak assumptions</h2>
+      <p class="scenario-copy">Drag sliders to see how key changes affect your viability verdict</p>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <label for="scenarioGrowth">Annual growth</label>
+          <span class="slider-value" id="growthValue">10%</span>
+        </div>
+        <input type="range" step="1" id="scenarioGrowth" min="0" max="100" value="10">
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <label for="scenarioCAC">Customer acquisition</label>
+          <span class="slider-value" id="cacValue">15%</span>
+        </div>
+        <input type="range" id="scenarioCAC" min="0" max="100" step="0.1" value="15">
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <label for="scenarioChurn">Annual churn</label>
+          <span class="slider-value" id="churnValue">25%</span>
+        </div>
+        <input type="range" id="scenarioChurn" min="0" max="100" step="0.1" value="25">
+      </div>
+    </div>
+
+    <!-- Metrics Grid -->
+    <div id="metricsSection" class="metrics-section">
+      <h2 class="metrics-title">Key metrics</h2>
+      <div class="metrics-grid" id="metricsGrid"></div>
+    </div>
+
+    <!-- Details Section -->
+    <div id="detailsSection" class="details-section">
+      <button class="show-formulas-btn" aria-controls="formulasContent" aria-expanded="false">Show formulas</button>
+      <div id="formulasContent" hidden>
+        <div id="formulasList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="profitable.js"></script>
+</body>
+</html>

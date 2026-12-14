@@ -6,14 +6,21 @@
     <meta name="description" content="A practical essay on moving Hermes from a VPS to a Mac mini, backing up useful state to GitHub, and treating an agent as local infrastructure.">
     <meta name="author" content="Jeison Sosa">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap">
+    <link rel="stylesheet" href="../base.css">
+    <link rel="stylesheet" href="posts.css">
   </head>
   <body>
-    <a href="/" class="back-link">← Home</a>
+    <header>
+      <a href="/">Jeison Sosa</a>
+      <a href="/#writing">← Writing</a>
+    </header>
 
     <article>
       <h1>Hermes as local infrastructure</h1>
-      <p class="meta">26 May 2026</p>
+      <time datetime="2026-05-26">May 26, 2026</time>
 
       <p>Hermes started in the place most small pieces of internet infrastructure start: a cheap server somewhere else. A Hostinger VPS was good enough for the first version because it was always on, easy to reach from Telegram, and separate from the everyday laptop. That distance was useful at the beginning, because it made the agent feel like infrastructure rather than another local app needing attention.</p>
 
@@ -103,10 +110,5 @@ fi</code></pre>
 
       <p>The question is no longer whether an agent can help. It is where the agent should live, what it should remember, which tools it should be trusted to use, and which parts of a life are worth putting within reach. The practical answer is a small local machine, a private backup trail, and an agent close enough to the work to be useful without becoming mysterious.</p>
     </article>
-
-    <footer>
-      <span>© 2026 Jeison Sosa</span>
-      <a href="/">jsosa.xyz</a>
-    </footer>
   </body>
 </html>
